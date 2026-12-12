@@ -22,7 +22,6 @@
       h('span', { class: 'lf-c1' }, f.pron), h('span', { class: 'lf-c2' }, f.verbo)));
     const ejs = EJEMPLOS.map(e => h('button', { class: 'lf-ej', type: 'button', onclick: () => speak(e) }, '- ' + e));
     infoMount.replaceChildren(h('div', { class: 'lf' },
-      h('h4', { class: 'lf-title' }, 'EL VERBO LLAMARSE'),
       h('div', { class: 'lf-grid' },
         h('div', { class: 'lf-left' },
           h('div', { class: 'lf-pill' }, 'DEFINICIÓN'),
