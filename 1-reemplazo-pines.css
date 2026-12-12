@@ -1,0 +1,10 @@
+/* Etapas del mapa: símbolo de ubicación (la punta marca el lugar). Los colores de cada estado se conservan con filtros. */
+.pm-pin { position: absolute; transform: translate(-50%, -94%); width: 30px; height: 43px; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; font-weight: 800; font-size: .66rem; color: #fff; }
+.pm-pin::before { content: ''; position: absolute; inset: 0; background: url(images/pin.webp) center / contain no-repeat; filter: drop-shadow(0 3px 0 rgba(60, 20, 100, .4)); }
+.pm-pin span { position: absolute; left: 0; right: 0; top: 17%; height: 28%; display: grid; place-items: center; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.pm-pin.lock { cursor: not-allowed; }
+.pm-pin.lock::before { filter: grayscale(1) brightness(1.08) drop-shadow(0 3px 0 rgba(60, 20, 100, .3)); }
+.pm-pin.now { z-index: 2; }
+.pm-pin.now::before { filter: hue-rotate(75deg) saturate(1.5) drop-shadow(0 3px 0 rgba(60, 20, 100, .4)); animation: pmPulse 1.2s infinite; }
+.pm-pin.done::before { filter: hue-rotate(56deg) saturate(1.25) drop-shadow(0 3px 0 rgba(60, 20, 100, .4)); }
+@keyframes pmPulse { 0%, 100% { filter: hue-rotate(75deg) saturate(1.5) drop-shadow(0 0 0 rgba(255, 62, 157, .9)) drop-shadow(0 3px 0 rgba(60, 20, 100, .4)); } 50% { filter: hue-rotate(75deg) saturate(1.5) drop-shadow(0 0 9px rgba(255, 62, 157, .95)) drop-shadow(0 3px 0 rgba(60, 20, 100, .4)); } }
