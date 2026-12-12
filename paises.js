@@ -278,7 +278,12 @@
       });
       return c;
     });
-    vm.replaceChildren(h('div', { class: 'vc-cards' }, ...cs), info);
+    const rehacer = h('button', { class: 'btn', type: 'button', html: ICON_REDO + '<span>Rehacer</span>', onclick: () => {
+      cs.forEach(x => x.setAttribute('aria-pressed', 'false'));
+      info.replaceChildren(h('span', { class: 'ord-hint' }, 'Toca una tarjeta para ver la información.'));
+      try { speechSynthesis.cancel(); } catch (e) { /* sin voz */ }
+    } });
+    vm.replaceChildren(h('div', { class: 'vc-cards' }, ...cs), info, h('div', { class: 'row-actions' }, rehacer));
     initId(); initRel(); initCom(); initPra(); initCrea();
   }
   const bar2 = (chk, clr) => h('div', { class: 'row-actions', style: 'margin-top:10px' }, h('button', { class: 'btn go', type: 'button', onclick: chk }, 'Validar'), h('button', { class: 'btn pink', type: 'button', onclick: clr }, 'Borrar'));
