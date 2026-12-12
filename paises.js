@@ -88,9 +88,12 @@
       return b;
     });
 
+    // Ubicaciones de referencia (no son etapas): países marcados en el mapa
+    const EXTRAS = [['Canadá', 240, 262], ['Libia', 520, 438], ['Irán', 660, 418], ['Turquía', 595, 362], ['Australia', 900, 745], ['Portugal', 418, 358], ['Cuba', 205, 432], ['Uruguay', 250, 785]];
+    const extras = EXTRAS.map(([n, x, y]) => h('span', { class: 'pm-pin extra', style: `left:${pct(x)};top:${pct(y)}`, title: n, 'aria-label': `Ubicación: ${n}`, role: 'img' }));
     const modal = h('div', { class: 'pa-modal', hidden: true, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Pregunta de la etapa' });
     const wrap = h('div', { class: 'pm-wrap' },
-      h('img', { class: 'pm-img', src: 'images/mapa-mundi.webp', width: 1024, height: 1024, alt: 'Mapa del mundo con los países en colores', loading: 'lazy' }), svg, ...pins);
+      h('img', { class: 'pm-img', src: 'images/mapa-mundi.webp', width: 1024, height: 1024, alt: 'Mapa del mundo con los países en colores', loading: 'lazy' }), svg, ...extras, ...pins);
 
     function pinte() {
       hud.vidas.textContent = '❤'.repeat(vidas) + '🤍'.repeat(VIDAS - vidas);

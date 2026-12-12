@@ -1621,3 +1621,7 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
 .lf-rec p { margin: 0 0 6px; } .lf-r { font-weight: 800; }
 .lf-hint { margin: 2px 0 0; text-align: center; font-weight: 700; font-size: .9rem; color: #5a3a8a; }
 @media (max-width: 640px) { .lf-grid { grid-template-columns: 1fr; } }
+
+/* Ubicaciones de referencia en el mapa (no son etapas) */
+.pm-pin.extra { pointer-events: none; cursor: default; width: 22px; height: 31px; z-index: 0; }
+.pm-pin.extra::before { filter: drop-shadow(0 2px 0 rgba(60, 20, 100, .35)); }
