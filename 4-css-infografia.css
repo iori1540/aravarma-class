@@ -1,0 +1,23 @@
+
+/* Básico 1 · infografía interactiva "El verbo llamarse" */
+.lf { background: linear-gradient(100deg, #aab5d1 0%, #d7c3dd 45%, #ffd3e4 100%); border: 3px solid #e3c4ee; border-radius: 22px; padding: 12px 14px 14px; margin-top: 10px; }
+.lf-title { margin: 0 0 10px; text-align: center; font-size: clamp(1.6rem, 7vw, 2.6rem); line-height: 1.1; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 4px #5b2a86; paint-order: stroke fill; text-shadow: 0 3px 0 #5b2a86; }
+.lf-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; }
+.lf-left, .lf-right { display: flex; flex-direction: column; gap: 8px; }
+.lf-pill { align-self: center; background: #ffb4d3; color: #fff; border: 3px solid #b8467f; border-radius: 999px; padding: 2px 22px; font-weight: 800; letter-spacing: .5px; -webkit-text-stroke: 3px #7a2150; paint-order: stroke fill; box-shadow: 0 3px 0 #b8467f; }
+.lf-box { background: #ffc3da; border: 3px solid #e0759f; border-radius: 18px; padding: 10px 12px; font-weight: 700; color: #3a1a4d; box-shadow: 0 3px 0 #c9648f; }
+.lf-def { text-align: center; }
+.lf-tablewrap { background: #fff1cf; border: 4px solid #e7a3bf; border-radius: 24px; padding: 8px; display: grid; gap: 4px; box-shadow: 0 3px 0 #c9648f; }
+.lf-head, .lf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lf-head span { background: #ffc3da; padding: 6px 4px; text-align: center; font-weight: 800; color: #3a1a4d; }
+.lf-row { font: inherit; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: center; }
+.lf-row .lf-c1 { background: #ffd9e8; padding: 10px 4px; font-weight: 800; color: #3a1a4d; display: grid; place-items: center; }
+.lf-row .lf-c2 { background: #fff; padding: 10px 4px; font-weight: 800; color: #3a1a4d; display: grid; place-items: center; }
+.lf-row:hover .lf-c2, .lf-row[aria-pressed="true"] .lf-c2 { background: #ffe0f0; color: #c21f9b; }
+.lf-row[aria-pressed="true"] .lf-c1 { background: #ffb4d3; }
+.lf-ejs { display: grid; gap: 2px; padding: 8px 10px; }
+.lf-ej { font: inherit; font-weight: 800; text-align: left; background: transparent; border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer; color: #3a1a4d; }
+.lf-ej:hover { background: #fff3f9; color: #c21f9b; }
+.lf-rec p { margin: 0 0 6px; } .lf-r { font-weight: 800; }
+.lf-hint { margin: 2px 0 0; text-align: center; font-weight: 700; font-size: .9rem; color: #5a3a8a; }
+@media (max-width: 640px) { .lf-grid { grid-template-columns: 1fr; } }
