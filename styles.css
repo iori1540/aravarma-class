@@ -1625,3 +1625,15 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
 /* Ubicaciones de referencia en el mapa (no son etapas) */
 .pm-pin.extra { pointer-events: none; cursor: default; width: 22px; height: 31px; z-index: 0; }
 .pm-pin.extra::before { filter: drop-shadow(0 2px 0 rgba(60, 20, 100, .35)); }
+/* Pasaporte viajero: imagen arriba a la derecha y diálogos debajo, al centro */
+.pv-dia:has(> .pv-grid) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); column-gap: 16px; align-items: start; }
+.pv-dia:has(> .pv-grid) > h5 { grid-column: 1; grid-row: 1; }
+.pv-dia:has(> .pv-grid) > .pv-sit { grid-column: 1; grid-row: 2; }
+.pv-dia:has(> .pv-grid) > .pv-grid { display: contents; }
+.pv-dia:has(> .pv-grid) .pv-grid > img { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+.pv-dia:has(> .pv-grid) .pv-grid > .pv-lines { grid-column: 1 / -1; grid-row: 3; width: min(720px, 100%); margin: 10px auto 0; }
+@media (max-width: 760px) {
+  .pv-dia:has(> .pv-grid) { grid-template-columns: 1fr; }
+  .pv-dia:has(> .pv-grid) .pv-grid > img { grid-column: 1; grid-row: 3; justify-self: center; max-width: 260px; margin-top: 6px; }
+  .pv-dia:has(> .pv-grid) .pv-grid > .pv-lines { grid-row: 4; }
+}

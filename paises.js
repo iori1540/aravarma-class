@@ -257,7 +257,7 @@
   const sayLine = t => { if (typeof speak === 'function') speak(t); };
 
   function lineaEl(sp, tx, lado) {
-    return h('div', { class: 'pv-l' + (lado ? ' rt' : '') }, h('b', null, sp + ':'), h('span', null, tx), h('button', { class: 'pv-say', type: 'button', 'aria-label': 'Escuchar esta frase', onclick: () => sayLine(tx) }, '🔊'));
+    return h('div', { class: 'pv-l' + (lado ? ' rt' : '') }, h('b', null, sp + ':'), h('span', null, tx));
   }
   function initPasaporte() {
     const dm = $('#pv-dialogos'), vm = $('#pv-vocab'); if (!dm) return;
