@@ -1637,3 +1637,7 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
   .pv-dia:has(> .pv-grid) .pv-grid > img { grid-column: 1; grid-row: 3; justify-self: center; max-width: 260px; margin-top: 6px; }
   .pv-dia:has(> .pv-grid) .pv-grid > .pv-lines { grid-row: 4; }
 }
+/* Diálogos del Pasaporte: texto simple, un renglon por turno (Nombre: frase) */
+.pv-lines { gap: 4px; }
+.pv-l, .pv-l.rt { max-width: 100%; margin-left: 0; flex-direction: row; justify-content: flex-start; align-items: baseline; background: transparent; border: 0; border-radius: 0; padding: 3px 0; font-size: 1.05rem; }
+.pv-l.hid { background: #fff7d6; border: 2px solid #f0d36a; border-radius: 12px; padding: 3px 10px; }
