@@ -1682,3 +1682,14 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
   .hr-track:has(.hr-dcard) { padding-inline: 22%; }
   .hr-card.hr-dcard { flex-basis: 100%; }
 }
+/* reloj D: todo final */
+.hr-dcard { padding: 12px 14px 16px; }
+.hr-dface { margin: 0 0 14px; border-radius: 18px 18px 0 0; padding: 18px 20px 34px; display: block; }
+.hr-dface > span[data-clock], .hr-dface > span[data-digital] { display: grid; place-items: center; box-sizing: border-box; width: 100%; max-width: none; aspect-ratio: 1.75 / 1; min-height: 0; margin: 0 auto; border: 4px solid #fff; border-radius: 12px; background: #e8daf8; padding: 14px; box-shadow: 0 4px 8px rgba(100, 50, 160, .2); }
+.hr-dface .hr-digi { width: min(300px, 78%); }
+.hr-dface .hr-clock { width: min(190px, 46%); }
+.hr-dcard .hr-fb { min-height: 1.2em; }
+@media (min-width: 761px) {
+  .hr-card.hr-dcard { flex: 0 0 420px; }
+  .hr-track:has(.hr-dcard) { padding-inline: calc(50% - 210px); }
+}

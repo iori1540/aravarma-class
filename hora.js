@@ -95,15 +95,14 @@
     s.append(sv('rect', { x: 20, y: 22, width: 210, height: 26, rx: 18, fill: '#fff', opacity: .22 }));
     s.append(sv('rect', { x: 28, y: 34, width: 194, height: 82, rx: 22, fill: `url(#${id}-lcd)`, stroke: '#5b2a97', 'stroke-width': 3.5 }));
     s.append(sv('rect', { x: 31, y: 37, width: 188, height: 76, rx: 19, fill: 'none', stroke: 'rgba(91,42,151,.25)', 'stroke-width': 2 }));
-    const P = { a: [7, 0, 22, 5], b: [30, 6, 5, 22], c: [30, 34, 5, 22], d: [7, 56, 22, 5], e: [2, 34, 5, 22], f: [2, 6, 5, 22], g: [7, 28, 22, 5] };
-
+    const P = { a: [7, 0, 22, 6], b: [29, 6, 6, 22], c: [29, 34, 6, 22], d: [7, 56, 22, 6], e: [1, 34, 6, 22], f: [1, 6, 6, 22], g: [7, 28, 22, 6] };
     const dig = (d, x0) => {
       const g = sv('g', { transform: `translate(${x0},48)` });
-      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => { if (SEG[d].includes(k)) g.append(sv('rect', { x, y, width: w, height: hgt, rx: 2.5, fill: '#3b1f66' })); });
+      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => { if (SEG[d].includes(k)) g.append(sv('rect', { x, y, width: w, height: hgt, rx: 3, fill: '#3b1f66' })); });
       return g;
     };
     const t = String(hh).padStart(2, '0') + String(mm).padStart(2, '0');
-    const todo = sv('g', { transform: 'translate(125 75) skewX(-7) scale(.92) translate(-127.5 -78.5)' });
+    const todo = sv('g', { transform: 'translate(125 75) skewX(-5) scale(.98) translate(-127.5 -78.5)' });
     [[t[0], 46], [t[1], 84], [t[2], 134], [t[3], 172]].forEach(([d, x]) => todo.append(dig(+d, x)));
     todo.append(sv('circle', { cx: 127.5, cy: 66, r: 3.5, fill: '#3b1f66' }), sv('circle', { cx: 127.5, cy: 90, r: 3.5, fill: '#3b1f66' }));
     s.append(todo);
