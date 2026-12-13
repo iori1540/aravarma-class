@@ -82,16 +82,23 @@
 
   /* Reloj digital (siete segmentos) */
   const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
+  let digiN = 0;
   function digital(hh, mm, label) {
-    const W = 250, H = 150, s = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'hr-digi', role: 'img', 'aria-label': label || `Reloj digital: ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}` });
-    s.append(sv('rect', { x: 40, y: 8, width: 56, height: 16, rx: 6, fill: '#a56ad6' }), sv('rect', { x: 128, y: 8, width: 86, height: 16, rx: 6, fill: '#a56ad6' }));
-    s.append(sv('rect', { x: 52, y: 128, width: 36, height: 14, rx: 6, fill: '#a56ad6' }), sv('rect', { x: 166, y: 128, width: 36, height: 14, rx: 6, fill: '#a56ad6' }));
-    s.append(sv('rect', { x: 14, y: 18, width: 222, height: 114, rx: 24, fill: '#b985e6', stroke: '#8a52c9', 'stroke-width': 4 }));
-    s.append(sv('rect', { x: 28, y: 34, width: 194, height: 82, rx: 14, fill: '#e6d3fb', stroke: '#5b2a97', 'stroke-width': 4 }));
+    const W = 250, H = 150, id = 'dg' + (++digiN);
+    const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, class: 'hr-digi', role: 'img', 'aria-label': label || `Reloj digital: ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}` });
+    const grad = (gid, a, b) => sv('linearGradient', { id: `${id}-${gid}`, x1: 0, y1: 0, x2: 0, y2: 1 }, sv('stop', { offset: '0%', 'stop-color': a }), sv('stop', { offset: '100%', 'stop-color': b }));
+    s.append(sv('defs', {}, grad('body', '#d3b0f5', '#9a60d6'), grad('lcd', '#f3eafd', '#dcc8f6'), grad('foot', '#b784e3', '#8c52cc')));
+    const F = `url(#${id}-foot)`;
+    s.append(sv('rect', { x: 40, y: 8, width: 56, height: 18, rx: 7, fill: F }), sv('rect', { x: 128, y: 8, width: 86, height: 18, rx: 7, fill: F }));
+    s.append(sv('rect', { x: 50, y: 126, width: 38, height: 16, rx: 7, fill: F }), sv('rect', { x: 164, y: 126, width: 38, height: 16, rx: 7, fill: F }));
+    s.append(sv('rect', { x: 12, y: 18, width: 226, height: 114, rx: 26, fill: `url(#${id}-body)`, stroke: '#7d45bf', 'stroke-width': 3 }));
+    s.append(sv('rect', { x: 20, y: 22, width: 210, height: 26, rx: 18, fill: '#fff', opacity: .22 }));
+    s.append(sv('rect', { x: 28, y: 34, width: 194, height: 82, rx: 14, fill: `url(#${id}-lcd)`, stroke: '#5b2a97', 'stroke-width': 3.5 }));
+    s.append(sv('rect', { x: 31, y: 37, width: 188, height: 76, rx: 11, fill: 'none', stroke: 'rgba(91,42,151,.25)', 'stroke-width': 2 }));
     const P = { a: [8, 0, 20, 4], b: [28, 6, 4, 22], c: [28, 34, 4, 22], d: [8, 56, 20, 4], e: [4, 34, 4, 22], f: [4, 6, 4, 22], g: [8, 28, 20, 4] };
     const dig = (d, x0) => {
       const g = sv('g', { transform: `translate(${x0},48)` });
-      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => { if (SEG[d].includes(k)) g.append(sv('rect', { x, y, width: w, height: hgt, rx: 2, fill: '#3b1f66' })); });
+      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => g.append(sv('rect', { x, y, width: w, height: hgt, rx: 2, fill: SEG[d].includes(k) ? '#3b1f66' : 'rgba(59,31,102,.07)' })));
       return g;
     };
     const t = String(hh).padStart(2, '0') + String(mm).padStart(2, '0');
@@ -99,7 +106,6 @@
     s.append(sv('circle', { cx: 125, cy: 66, r: 3.5, fill: '#3b1f66' }), sv('circle', { cx: 125, cy: 90, r: 3.5, fill: '#3b1f66' }));
     return s;
   }
-
   /* ---------- Información: relojes de las tarjetas ---------- */
   function mountClocks() {
     document.querySelectorAll('[data-clock]').forEach(el => {
