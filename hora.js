@@ -148,26 +148,65 @@
     return el;
   }
 
-  /* ---------- Actividad A: ¿Qué hora es? (6:30) ---------- */
+  /* ---------- Actividad A: ¿Qué hora es? (10 ejercicios, una respuesta correcta) ---------- */
+  const A_ITEMS = [[6, 30], [3, 15], [9, 0], [12, 45], [2, 10], [7, 25], [10, 50], [5, 5], [1, 40], [8, 35]];
   function initA() {
     const mount = $('#act-hora-a'); if (!mount) return;
-    const OPC = [['A', '6:00', false], ['B', '12:30', false], ['C', '6:30', true]];
+    const N = A_ITEMS.length, ok = new Array(N).fill(false);
+    const fmt = (hh, mm) => `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')}`;
+    const mezcla = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+    function armaOpciones(hh, mm) {
+      const bien = fmt(hh, mm);
+      const cand = [fmt(hh, (mm + 30) % 60), fmt(hh + 1, mm), fmt(hh + 11, mm), fmt(mm / 5 || 12, (hh % 12) * 5), fmt(hh, (mm + 15) % 60), fmt(hh, (mm + 45) % 60)];
+      const uniq = [...new Set(cand)].filter(t => t !== bien);
+      return mezcla([[bien, true], ...mezcla(uniq).slice(0, 2).map(t => [t, false])]);
+    }
+    let opciones = A_ITEMS.map(([hh, mm]) => armaOpciones(hh, mm));
+
+    let cur = 0;
+    const head = h('div', { class: 'hr-dhead' }, h('b', null, 'A.- ¿Qué hora es? '), h('b', { id: 'hr-an' }, ''));
+    const body = h('div');
     const fb = h('p', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
-    const btns = OPC.map(([l, t, ok]) => {
-      const b = h('button', { class: 'hr-opt', type: 'button' }, h('b', null, l + ')'), ' ' + t);
-      b.addEventListener('click', () => {
-        btns.forEach(x => x.classList.remove('ok', 'no'));
-        b.classList.add(ok ? 'ok' : 'no');
-        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
-        fb.textContent = ok ? '¡Muy bien! El minutero está en el 6: son las seis y media.' : 'Casi. Mira el minutero (la aguja larga): ¿en qué número está?';
-        setScore('horaA', ok ? 1 : 0);
+    const nav = h('div', { class: 'row-actions', style: 'margin-top:10px' });
+    let timer = null;
+    const rehacer = h('button', { class: 'btn', type: 'button', html: ICON_REDO + '<span>Rehacer</span>', onclick: () => {
+      clearTimeout(timer); ok.fill(false); opciones = A_ITEMS.map(([hh, mm]) => armaOpciones(hh, mm)); setScore('horaA', 0); cur = 0; pinta();
+    } });
+    function pinta() {
+      clearTimeout(timer); fb.textContent = ''; fb.className = 'feedback';
+      $('#hr-an', head).textContent = cur < N ? `(Ejercicio ${cur + 1} de ${N})` : '(Terminaste)';
+      nav.replaceChildren(rehacer);
+      if (cur >= N) {
+        const n = ok.filter(Boolean).length;
+        body.replaceChildren(h('div', { class: 'hr-fin' }, h('p', { class: 'feedback ok' }, `¡Terminaste! Respuestas correctas: ${n} de ${N}.`)));
+
+        return;
+      }
+      const [hh, mm] = A_ITEMS[cur];
+      const L = ['A', 'B', 'C'];
+      const btns = opciones[cur].map(([t, bien], k) => {
+        const b = h('button', { class: 'hr-opt', type: 'button' }, h('b', null, L[k] + ')'), ' ' + t);
+        b.addEventListener('click', () => {
+          if (ok[cur]) return;
+          btns.forEach(x => x.classList.remove('ok', 'no'));
+          b.classList.add(bien ? 'ok' : 'no');
+          if (bien) {
+            ok[cur] = true; fb.className = 'feedback ok'; fb.textContent = `¡Muy bien! ${frase(hh, mm)}.`;
+            setScore('horaA', ok.filter(Boolean).length);
+            btns.forEach(x => { x.disabled = true; });
+            timer = setTimeout(() => { cur++; pinta(); }, 1300);
+          } else { fb.className = 'feedback no'; fb.textContent = 'Casi. Mira otra vez la aguja corta (horas) y la larga (minutos).'; }
+
+        });
+        return b;
       });
-      return b;
-    });
-    mount.replaceChildren(h('div', { class: 'hr-a' },
-      h('div', { class: 'hr-qbox' }, h('small', null, '¿QUÉ HORA ES?'), h('span', { 'data-clock': '6,30,v', 'data-label': 'Reloj que marca las seis y media' })),
-      h('div', { class: 'hr-opts' }, ...btns)), fb);
-    mountClocks();
+      body.replaceChildren(h('div', { class: 'hr-a' },
+        h('div', { class: 'hr-qbox' }, h('small', null, '¿QUÉ HORA ES?'), h('span', { 'data-clock': `${hh},${mm},v`, 'data-label': `Reloj que marca ${frase(hh, mm)}` })),
+        h('div', { class: 'hr-opts' }, ...btns)));
+      mountClocks();
+    }
+    mount.replaceChildren(head, body, fb, nav);
+    pinta();
   }
 
   /* ---------- Actividad B: escribe la hora de cada reloj ---------- */

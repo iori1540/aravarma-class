@@ -171,7 +171,7 @@ const PG = [
   ['sust', 'Sustituye', 7], ['texto', 'Texto', 6], ['tabla', 'Tabla', 6], ['prac', 'Practiquemos', 32], ['escribe', 'Escribe', 33],
   ['serA', 'Ser A', 8], ['serB', 'Ser B', 17], ['serC', 'Ser C', 6], ['tenA', 'Tener A', 6], ['tenB', 'Tener B', 5], ['tenC', 'Anagramas', 4],
   ['ordA', 'Ordinales A', 5], ['ordB', 'Ordinales B', 5], ['ordC', 'Ordinales C', 5],
-  ['horaA', 'La hora A', 1], ['horaB', 'La hora B', 5], ['horaC', 'La hora C', 12], ['horaD', 'La hora D', 6],
+  ['horaA', 'La hora A', 10], ['horaB', 'La hora B', 5], ['horaC', 'La hora C', 12], ['horaD', 'La hora D', 6],
   ['llamA', 'Llamarse', 5], ['paisMapa', 'Mapa', 20], ['paisMemo', 'Memorama', 8], ['paisId', 'Pasaporte 1', 5], ['paisRel', 'Pasaporte 2', 7], ['paisCom', 'Pasaporte 3', 6], ['paisCrea', 'Pasaporte 5', 4], ['paisTrivia', 'Trivia', 12], ['paisFeria', 'Ficha', 8],
   ['ruleta', 'Ruleta', RULETA.length],
 ];
