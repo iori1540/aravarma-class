@@ -207,8 +207,8 @@ function setScore(id, got) {
   renderProgress();
   markDone(id, total && got === total);
   if (got > before && total) {
-    if (got === total) showPraise(PRAISE_END[endN++ % PRAISE_END.length], true, ['sopa', 'sd', 'dial'].includes(id));
-    else showPraise(PRAISE[praiseN++ % PRAISE.length], false, ['sopa', 'sd', 'dial'].includes(id));
+    if (got === total) showPraise(PRAISE_END[endN++ % PRAISE_END.length], true, ['sopa', 'sd', 'dial', 'horaA', 'horaB', 'horaC', 'horaD'].includes(id));
+    else showPraise(PRAISE[praiseN++ % PRAISE.length], false, ['sopa', 'sd', 'dial', 'horaA', 'horaB', 'horaC', 'horaD'].includes(id));
   }
 }
 function renderProgress() {
