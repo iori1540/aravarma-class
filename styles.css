@@ -1669,3 +1669,5 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
 .hr-dface { padding: 24px 28px 30px; }
 .hr-dface > span[data-clock], .hr-dface > span[data-digital] { padding: 22px; box-shadow: inset 0 2px 8px rgba(100, 50, 160, .15); }
 .hr-dface .hr-digi { width: min(260px, 66%); }
+/* La hora D: dígitos más grandes e inclinados (menos rectangulares) y marco más redondeado */
+.hr-dface > span[data-clock], .hr-dface > span[data-digital] { border-radius: 12px; }
