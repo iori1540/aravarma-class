@@ -91,19 +91,22 @@
     const F = `url(#${id}-foot)`;
     s.append(sv('rect', { x: 40, y: 8, width: 56, height: 18, rx: 7, fill: F }), sv('rect', { x: 128, y: 8, width: 86, height: 18, rx: 7, fill: F }));
     s.append(sv('rect', { x: 50, y: 126, width: 38, height: 16, rx: 7, fill: F }), sv('rect', { x: 164, y: 126, width: 38, height: 16, rx: 7, fill: F }));
-    s.append(sv('rect', { x: 12, y: 18, width: 226, height: 114, rx: 26, fill: `url(#${id}-body)`, stroke: '#7d45bf', 'stroke-width': 3 }));
+    s.append(sv('rect', { x: 12, y: 18, width: 226, height: 114, rx: 36, fill: `url(#${id}-body)`, stroke: '#7d45bf', 'stroke-width': 3 }));
     s.append(sv('rect', { x: 20, y: 22, width: 210, height: 26, rx: 18, fill: '#fff', opacity: .22 }));
-    s.append(sv('rect', { x: 28, y: 34, width: 194, height: 82, rx: 14, fill: `url(#${id}-lcd)`, stroke: '#5b2a97', 'stroke-width': 3.5 }));
-    s.append(sv('rect', { x: 31, y: 37, width: 188, height: 76, rx: 11, fill: 'none', stroke: 'rgba(91,42,151,.25)', 'stroke-width': 2 }));
-    const P = { a: [8, 0, 20, 4], b: [28, 6, 4, 22], c: [28, 34, 4, 22], d: [8, 56, 20, 4], e: [4, 34, 4, 22], f: [4, 6, 4, 22], g: [8, 28, 20, 4] };
+    s.append(sv('rect', { x: 28, y: 34, width: 194, height: 82, rx: 22, fill: `url(#${id}-lcd)`, stroke: '#5b2a97', 'stroke-width': 3.5 }));
+    s.append(sv('rect', { x: 31, y: 37, width: 188, height: 76, rx: 19, fill: 'none', stroke: 'rgba(91,42,151,.25)', 'stroke-width': 2 }));
+    const P = { a: [7, 0, 22, 5], b: [30, 6, 5, 22], c: [30, 34, 5, 22], d: [7, 56, 22, 5], e: [2, 34, 5, 22], f: [2, 6, 5, 22], g: [7, 28, 22, 5] };
+
     const dig = (d, x0) => {
       const g = sv('g', { transform: `translate(${x0},48)` });
-      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => g.append(sv('rect', { x, y, width: w, height: hgt, rx: 2, fill: SEG[d].includes(k) ? '#3b1f66' : 'rgba(59,31,102,.07)' })));
+      Object.entries(P).forEach(([k, [x, y, w, hgt]]) => { if (SEG[d].includes(k)) g.append(sv('rect', { x, y, width: w, height: hgt, rx: 2.5, fill: '#3b1f66' })); });
       return g;
     };
     const t = String(hh).padStart(2, '0') + String(mm).padStart(2, '0');
-    [[t[0], 46], [t[1], 84], [t[2], 134], [t[3], 172]].forEach(([d, x]) => s.append(dig(+d, x)));
-    s.append(sv('circle', { cx: 125, cy: 66, r: 3.5, fill: '#3b1f66' }), sv('circle', { cx: 125, cy: 90, r: 3.5, fill: '#3b1f66' }));
+    const todo = sv('g', { transform: 'translate(125 75) skewX(-7) scale(.92) translate(-127.5 -78.5)' });
+    [[t[0], 46], [t[1], 84], [t[2], 134], [t[3], 172]].forEach(([d, x]) => todo.append(dig(+d, x)));
+    todo.append(sv('circle', { cx: 127.5, cy: 66, r: 3.5, fill: '#3b1f66' }), sv('circle', { cx: 127.5, cy: 90, r: 3.5, fill: '#3b1f66' }));
+    s.append(todo);
     return s;
   }
   /* ---------- Información: relojes de las tarjetas ---------- */
