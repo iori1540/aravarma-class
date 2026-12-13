@@ -1650,3 +1650,13 @@ img.tu-r { transform: scaleX(-1); animation-delay: -3s; }
   .pv-dia:has(> .pv-grid) .pv-grid > img { grid-column: 1; grid-row: 3; align-self: auto; }
   .pv-dia:has(> .pv-grid) .pv-grid > .pv-lines { grid-row: 4; }
 }
+/* La hora · actividades A y D: tarjeta más pulida */
+.hr-dhead { background: linear-gradient(180deg, #ffd9ec, #f7b8da); border: 3px solid #c43f84; box-shadow: inset 0 0 0 3px #ffeaf5, 0 0 0 3px rgba(255, 255, 255, .6), 0 4px 12px rgba(190, 60, 130, .35); border-radius: 30px; padding: 10px 20px; line-height: 1.3; font-size: 1.1rem; }
+.hr-dhead #hr-dn, .hr-dhead #hr-an { display: block; }
+.hr-dcard { border-radius: 30px; padding: 16px 18px 18px; box-shadow: 0 10px 24px rgba(30, 10, 60, .35); }
+.hr-dface { background: #e8daf8; border: 4px solid #fff; border-radius: 16px; box-shadow: 0 0 0 10px #dccbf0, 0 6px 10px rgba(100, 50, 160, .2); margin: 10px; padding: 16px; }
+.hr-dface .hr-digi, .hr-dface .hr-clock { filter: drop-shadow(0 6px 6px rgba(70, 25, 120, .35)); }
+.hr-dcard .hr-line { position: relative; display: block; margin-top: 4px; }
+.hr-dcard .hr-in2 { width: 100%; box-sizing: border-box; padding: 12px 150px 12px 18px; background: #fff; border: 2px solid #e3d8f3; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .08); }
+.hr-dcard .hr-line .hr-check { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); flex: none; width: auto; background: linear-gradient(180deg, #b3338f, #7a1c68); color: #fff; border: 2px solid #e86fb8; box-shadow: 0 0 0 3px rgba(224, 78, 165, .35), 0 3px 6px rgba(80, 10, 70, .4); border-radius: 999px; padding: 8px 20px; font-weight: 800; }
+.hr-dcard .hr-line .hr-check:disabled { filter: grayscale(.6); opacity: .7; }
