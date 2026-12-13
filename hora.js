@@ -164,7 +164,7 @@
     let opciones = A_ITEMS.map(([hh, mm]) => armaOpciones(hh, mm));
 
     let cur = 0;
-    const head = h('div', { class: 'hr-dhead' }, h('b', null, 'A.- ¿Qué hora es? '), h('b', { id: 'hr-an' }, ''));
+    const head = h('div', { class: 'hr-dhead' }, 'Selecciona la respuesta correcta. ', h('b', { id: 'hr-an' }, ''));
     const body = h('div');
     const fb = h('p', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
     const nav = h('div', { class: 'row-actions', style: 'margin-top:10px' });
@@ -315,7 +315,7 @@
   function initD() {
     const mount = $('#act-hora-d'); if (!mount) return;
     const N = D_ITEMS.length, ok = new Array(N).fill(false), tries = new Array(N).fill(0);
-    const head = h('div', { class: 'hr-dhead' }, h('b', null, 'D.- ¿Qué hora es? '), 'Selecciona la respuesta correcta. ', h('b', { id: 'hr-dn' }, `(Ejercicio 1 de ${N})`));
+    const head = h('div', { class: 'hr-dhead' }, 'Selecciona la respuesta correcta. ', h('b', { id: 'hr-dn' }, `(Ejercicio 1 de ${N})`));
     const cards = D_ITEMS.map(([tipo, hh, mm], i) => {
       const inp = h('input', { class: 'hr-in2', type: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': `Respuesta del ejercicio ${i + 1}`, placeholder: 'Tu respuesta' });
       const fbk = h('p', { class: 'hr-fb', role: 'status', 'aria-live': 'polite' });
