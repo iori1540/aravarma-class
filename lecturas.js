@@ -747,14 +747,14 @@
     btn.textContent = titulo;
     var hint = document.createElement('div');
     hint.className = 'lec-hint';
-    hint.textContent = 'El texto resalta/sombrea cada palabra automáticamente al leer (también puedes hacer clic en cualquier palabra para sombrearla).';
+    hint.textContent = 'Haz clic en cualquier palabra para sombrearla.';
     book.classList.add('lec-oculto');
     st.insertBefore(hint, book);
     st.insertBefore(btn, hint);
     var timer = null, idx = 0;
     function parar() { if (timer) clearTimeout(timer); timer = null; }
     function limpiar() { words.forEach(function (w) { w.className = 'lec-w'; w.removeAttribute('data-m'); }); }
-    function paso() {
+    function paso() { return;
       if (idx > 0) words[idx - 1].className = 'lec-w leida';
       if (idx >= words.length) { timer = null; return; }
       var w = words[idx];
@@ -768,7 +768,7 @@
     words.forEach(function (w, n) {
       w.addEventListener('click', function () {
         if (book.classList.contains('lec-oculto')) return;
-        parar(); w.setAttribute('data-m', '1'); idx = n; paso();
+        if (w.hasAttribute('data-m')) { w.removeAttribute('data-m'); } else { w.setAttribute('data-m', '1'); }
       });
     });
     btn.addEventListener('click', function () {

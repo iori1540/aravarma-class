@@ -284,3 +284,18 @@
   box-shadow: 0 0 6px 2px rgba(167, 139, 250, .85), 0 0 16px 5px rgba(196, 170, 255, .55);
   animation: lecBrillo .9s ease-in-out infinite alternate;
 }
+/* lec-resalta */
+.lec-w { padding: 0 1px; }
+.lec-w.ahora, .lec-w.leida { background: transparent; box-shadow: none; animation: none; color: inherit; }
+.lec-w[data-m] {
+  background: #c9b2ff;
+  color: #3b1a78;
+  font-weight: 700;
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px #c9b2ff, 0 0 12px 5px rgba(150, 110, 255, .7);
+  animation: lecBrillo2 1.2s ease-in-out infinite alternate;
+}
+@keyframes lecBrillo2 {
+  from { box-shadow: 0 0 0 3px #c9b2ff, 0 0 8px 3px rgba(150, 110, 255, .55); }
+  to   { box-shadow: 0 0 0 3px #c9b2ff, 0 0 16px 7px rgba(150, 110, 255, .9); }
+}
