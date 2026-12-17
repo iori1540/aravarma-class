@@ -193,7 +193,7 @@
               h('p', null, 'Caminó entre los árboles, escuchó el canto de los pájaros y descubrió un lago brillante. Allí hizo un nuevo amigo: un patito que había perdido a su familia.'),
               h('p', null, 'Luna lo acompañó de regreso y juntos encontraron su camino a casa. Desde ese día, se hicieron inseparables.')),
             h('div', { class: 'lec-bs', 'aria-hidden': 'true' }, pic('gatita', '', 'lec-bg'), pic('patito', '', 'lec-bd'))),
-          h('div', { class: 'row-actions' }, h('button', { class: 'btn sm', type: 'button', onclick: () => talk(CUENTO) }, '🔊 Escuchar el cuento'))),
+        ),
         h('div', { class: 'lec-qs' }, h('h5', null, 'Preguntas'), ...filas.map(f => f.row))),
       fb, barra(api, h('button', { class: 'btn go', type: 'button', onclick: comprobar }, 'Comprobar')));
     paint();
