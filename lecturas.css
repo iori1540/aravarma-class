@@ -251,3 +251,10 @@
   .lec-bt { width: 100%; }
   .lec-bs { display: block; min-height: 210px; background: url(images/lecturas/cuento.webp) right center / cover no-repeat; }
 }
+/* lec-leer */
+.lec-story .lec-book.lec-oculto { display: none; }
+.lec-titulo-btn { display: block; margin: 0 auto 8px; font-size: 1.05rem; letter-spacing: .03em; }
+.lec-hint { text-align: center; font-size: .85rem; opacity: .75; margin-bottom: 6px; }
+.lec-w { border-radius: 4px; padding: 0 1px; transition: background .15s; }
+.lec-w.leida { background: rgba(255, 214, 102, .35); }
+.lec-w.ahora { background: #ffd966; }
