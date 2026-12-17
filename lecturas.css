@@ -231,3 +231,14 @@
   .rc-cols, .mr-cols, .mr-two { grid-template-columns: 1fr; }
   .lec-tab { flex: 1 1 100%; }
 }
+
+/* ---------- cuento escrito (texto, no imagen) ---------- */
+.lec-story { display: flex; flex-direction: column; gap: 8px; }
+.lec-book { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border-radius: 18px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 0 0 2px #f0c3dd, 0 6px 14px rgba(166, 70, 140, .2); background: #fdf3e3; }
+.lec-bt { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.lec-bt p { font-weight: 600; line-height: 1.35; }
+.lec-bh { text-align: center; font-size: 1.3rem !important; letter-spacing: .04em; color: #6a3fb8 !important; }
+.lec-bs { position: relative; min-height: 220px; background: linear-gradient(180deg, #bfe6ff 0 45%, #7fd0f0 45% 62%, #9fdc7c 62%); display: flex; align-items: flex-end; justify-content: center; gap: 0; padding-bottom: 10px; }
+.lec-bg { width: 62%; max-height: 190px; object-fit: contain; }
+.lec-bd { width: 34%; max-height: 110px; object-fit: contain; margin-left: -6%; }
+@media (max-width: 560px) { .lec-book { grid-template-columns: 1fr; } .lec-bs { min-height: 190px; } }
