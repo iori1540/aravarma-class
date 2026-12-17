@@ -322,3 +322,34 @@
 .lec-qc .lec-qcin .btn.lec-qgo:hover, .lec-qc .lec-qcin .btn.lec-qgo:active { transform: none; filter: brightness(1.06); }
 .lec-qc.ok .lec-qcin { border-color: var(--ok); background: var(--ok-bg); }
 .lec-qc.no .lec-qcin { border-color: var(--bad); background: var(--bad-bg); }
+/* lec-sellos: tarjetas del mapa como sellos postales */
+.lm-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; max-width: 800px; margin-top: 22px; }
+.lm-list::before, .lm-list .lm-item::after { display: none; content: none; }
+.lm-list .lm-item { display: block; padding: 0; min-height: 0; position: relative; filter: drop-shadow(0 4px 0 rgba(166, 70, 140, .2)); --edge: #ff9fc4; --edge2: #e0568f; --fill: #ffe3ee; }
+.lm-list .lm-item:nth-child(4n+2) { --edge: #6fcf9a; --edge2: #2e9e6b; --fill: repeating-linear-gradient(90deg, #e6f7ea 0 11px, #cfeed6 11px 22px); }
+.lm-list .lm-item:nth-child(4n+3) { --edge: #f2707f; --edge2: #c93c4e; --fill: #ffe1e5; }
+.lm-list .lm-item:nth-child(4n+4) { --edge: #b9a2f0; --edge2: #7f5fd0; --fill: #efe7ff; }
+.lm-list .lm-item:nth-child(4n+1):nth-child(n+5) { --fill: repeating-linear-gradient(90deg, #ffe9f2 0 11px, #ffd3e6 11px 22px); }
+.lm-list .lm-item::before { content: ''; position: absolute; z-index: 3; left: 50%; top: -17px; width: 54px; height: 30px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse 13px 11px at 26% 50%, var(--edge) 0 88%, transparent 92%), radial-gradient(ellipse 13px 11px at 74% 50%, var(--edge) 0 88%, transparent 92%), radial-gradient(circle 6px at 50% 50%, var(--edge2) 0 95%, transparent 100%); }
+.lm-list .lm-item .lm-box, .lm-list .lm-item:is(.l, .r) .lm-box { display: block; grid-template-rows: none; padding: 0; height: 100%; justify-items: stretch; }
+.lm-list .lm-item .lm-card, .lm-list .lm-item:is(.l, .r) .lm-card {
+  position: relative; overflow: visible; box-sizing: border-box; height: 100%; min-height: 250px; width: 100%; max-width: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px;
+  padding: 24px 16px 18px; border: 0; border-radius: 12px; background: var(--edge); box-shadow: none; cursor: default;
+  opacity: .8; transform: scale(.97); transition: opacity .4s, transform .45s;
+  -webkit-mask: radial-gradient(circle 6px at 9px 0, #0000 97%, #000) 0 0 / 18px 100% repeat-x, radial-gradient(circle 6px at 9px 100%, #0000 97%, #000) 0 0 / 18px 100% repeat-x, radial-gradient(circle 6px at 0 9px, #0000 97%, #000) 0 0 / 100% 18px repeat-y, radial-gradient(circle 6px at 100% 9px, #0000 97%, #000) 0 0 / 100% 18px repeat-y;
+  -webkit-mask-composite: source-in, source-in, source-in;
+  mask: radial-gradient(circle 6px at 9px 0, #0000 97%, #000) 0 0 / 18px 100% repeat-x, radial-gradient(circle 6px at 9px 100%, #0000 97%, #000) 0 0 / 18px 100% repeat-x, radial-gradient(circle 6px at 0 9px, #0000 97%, #000) 0 0 / 100% 18px repeat-y, radial-gradient(circle 6px at 100% 9px, #0000 97%, #000) 0 0 / 100% 18px repeat-y;
+  mask-composite: intersect;
+}
+.lm-list .lm-item .lm-card::before { content: ''; position: absolute; inset: 9px; border-radius: 9px; background: var(--fill); border: 2px solid #fff6ea; z-index: 0; }
+.lm-list .lm-item .lm-card > * { position: relative; z-index: 1; }
+.lm-list .lm-item.on .lm-card { opacity: 1; transform: none; padding: 24px 16px 18px; box-shadow: none; animation: lecPop .55s cubic-bezier(.3, 1.4, .5, 1); }
+.lm-list .lm-item:not(.on) .lm-card > * { visibility: hidden; }
+.lm-list .lm-item:not(.on) .lm-card::after { content: '?'; position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; font-family: var(--font-display); font-size: 3.6rem; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .12); }
+.lm-list .lm-item .lm-card .lm-img { width: 100%; height: 150px; object-fit: contain; background: transparent; border-radius: 10px; flex: none; }
+.lm-list .lm-item .lm-card .lm-tt { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; color: var(--ink); }
+.lm-list .lm-item .lm-card p { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.25; color: var(--ink-soft); }
+.lm-list .lm-item .lm-dot { position: absolute; z-index: 4; top: -12px; left: -8px; width: 36px; height: 36px; border-width: 3px; font-size: .95rem; grid-column: auto; grid-row: auto; }
+@media (max-width: 720px) { .lm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
