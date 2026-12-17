@@ -762,7 +762,7 @@
       idx++;
       var t = 330 + w.textContent.length * 38;
       if (/[.,;:!?]$/.test(w.textContent)) t += 320;
-      timer = setTimeout(paso, t);
+      timer = null;
     }
     /* lec-clicpal */
     words.forEach(function (w, n) {
