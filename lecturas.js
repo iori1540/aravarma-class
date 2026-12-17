@@ -747,7 +747,7 @@
     btn.textContent = titulo;
     var hint = document.createElement('div');
     hint.className = 'lec-hint';
-    hint.textContent = 'Toca el título para leer el cuento';
+    hint.textContent = 'El texto resalta/sombrea cada palabra automáticamente al leer (también puedes hacer clic en cualquier palabra para sombrearla).';
     book.classList.add('lec-oculto');
     st.insertBefore(hint, book);
     st.insertBefore(btn, hint);
@@ -774,13 +774,13 @@
     btn.addEventListener('click', function () {
       if (book.classList.contains('lec-oculto')) {
         book.classList.remove('lec-oculto');
-        hint.style.display = 'none';
+        
         parar(); limpiar(); idx = 0;
         paso();
       } else {
         parar(); limpiar();
         book.classList.add('lec-oculto');
-        hint.style.display = '';
+        
       }
     });
   }
