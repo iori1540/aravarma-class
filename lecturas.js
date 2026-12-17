@@ -14,7 +14,7 @@
   const IE = typeof ICON_ERASE !== 'undefined' ? ICON_ERASE : '';
   const norm = s => String(s).toLowerCase().replace(/ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ñ')
     .replace(/[¿?¡!.,;:«»"“”]/g, '').replace(/\s+/g, ' ').trim();
-  const talk = t => { try { if (typeof speak === 'function') speak(t); } catch (e) { /* sin voz */ } };
+  const talk = () => {};
   const mulberry = a => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   function shuffle(arr, keepOut) {
     const a = arr.slice();
@@ -677,7 +677,7 @@
       l1.hidden = b !== sub1; l2.hidden = b !== sub2;
       window.dispatchEvent(new Event('resize'));
     }));
-    if (typeof createBoard === 'function') { try { createBoard($('#lec-tablero', panel), { speakKeys: true, placeholder: 'Escribe aquí tu receta…' }); } catch (e) { /* nada */ } }
+    if (typeof createBoard === 'function') { try { createBoard($('#lec-tablero', panel), { speakKeys: false, placeholder: 'Escribe aquí tu receta…' }); } catch (e) { /* nada */ } }
 
     // navegación: usa goTab de app.js; si no existe, lo hace por su cuenta
     try { if (typeof TABS !== 'undefined' && Array.isArray(TABS) && !TABS.includes('lecturas')) TABS.push('lecturas'); } catch (e) { /* nada */ }
@@ -708,7 +708,7 @@
       $$('.lec-sec', panel).forEach(s => s.remove());
       const n1 = lectura1(), n2 = lectura2(); n2.hidden = sub2.getAttribute('aria-selected') !== 'true'; n1.hidden = !n2.hidden;
       subs.after(n1, n2);
-      if (typeof createBoard === 'function') { try { createBoard($('#lec-tablero', panel), { speakKeys: true, placeholder: 'Escribe aquí tu receta…' }); } catch (e) { /* nada */ } }
+      if (typeof createBoard === 'function') { try { createBoard($('#lec-tablero', panel), { speakKeys: false, placeholder: 'Escribe aquí tu receta…' }); } catch (e) { /* nada */ } }
       if (typeof renderProgress === 'function') renderProgress();
     }
   }
