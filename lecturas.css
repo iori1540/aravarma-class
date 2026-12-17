@@ -242,3 +242,12 @@
 .lec-bg { width: 62%; max-height: 190px; object-fit: contain; }
 .lec-bd { width: 34%; max-height: 110px; object-fit: contain; margin-left: -6%; }
 @media (max-width: 560px) { .lec-book { grid-template-columns: 1fr; } .lec-bs { min-height: 190px; } }
+/* lec-fondo: el fondo original del cuento detras del texto */
+.lec-book { position: relative; display: block; background: #fdf3e3 url(images/lecturas/cuento.webp) right center / cover no-repeat; }
+.lec-bt { width: 47%; background: #fdf3e3; position: relative; min-height: 100%; padding: 12px 14px; }
+.lec-bt p { font-size: .9rem; }
+.lec-bs { display: none; }
+@media (max-width: 560px) {
+  .lec-bt { width: 100%; }
+  .lec-bs { display: block; min-height: 210px; background: url(images/lecturas/cuento.webp) right center / cover no-repeat; }
+}

@@ -192,7 +192,7 @@
               h('p', null, 'Luna es una gatita curiosa que vive en una casa pequeña al borde del bosque. Un día, decidió explorar más allá del jardín.'),
               h('p', null, 'Caminó entre los árboles, escuchó el canto de los pájaros y descubrió un lago brillante. Allí hizo un nuevo amigo: un patito que había perdido a su familia.'),
               h('p', null, 'Luna lo acompañó de regreso y juntos encontraron su camino a casa. Desde ese día, se hicieron inseparables.')),
-            h('div', { class: 'lec-bs', 'aria-hidden': 'true' }, pic('gatita', '', 'lec-bg'), pic('patito', '', 'lec-bd'))),
+            h('div', { class: 'lec-bs', 'aria-hidden': 'true' })),
         ),
         h('div', { class: 'lec-qs' }, h('h5', null, 'Preguntas'), ...filas.map(f => f.row))),
       fb, barra(api, h('button', { class: 'btn go', type: 'button', onclick: comprobar }, 'Comprobar')));
