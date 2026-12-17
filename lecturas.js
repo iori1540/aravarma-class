@@ -764,6 +764,13 @@
       if (/[.,;:!?]$/.test(w.textContent)) t += 320;
       timer = setTimeout(paso, t);
     }
+    /* lec-clicpal */
+    words.forEach(function (w, n) {
+      w.addEventListener('click', function () {
+        if (book.classList.contains('lec-oculto')) return;
+        parar(); limpiar(); idx = n; paso();
+      });
+    });
     btn.addEventListener('click', function () {
       if (book.classList.contains('lec-oculto')) {
         book.classList.remove('lec-oculto');
