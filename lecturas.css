@@ -271,3 +271,16 @@
   from { box-shadow: 0 0 5px 1px rgba(167, 139, 250, .7), 0 0 12px 3px rgba(196, 170, 255, .4); }
   to   { box-shadow: 0 0 9px 3px rgba(167, 139, 250, 1), 0 0 22px 7px rgba(196, 170, 255, .7); }
 }
+/* lec-marca */
+.lec-w.ahora {
+  background: rgba(220, 203, 255, .55);
+  color: inherit;
+  box-shadow: none;
+  animation: none;
+}
+.lec-w[data-m] {
+  background: #dccbff;
+  color: #4b2a8a;
+  box-shadow: 0 0 6px 2px rgba(167, 139, 250, .85), 0 0 16px 5px rgba(196, 170, 255, .55);
+  animation: lecBrillo .9s ease-in-out infinite alternate;
+}

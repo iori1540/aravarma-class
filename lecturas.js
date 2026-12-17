@@ -753,7 +753,7 @@
     st.insertBefore(btn, hint);
     var timer = null, idx = 0;
     function parar() { if (timer) clearTimeout(timer); timer = null; }
-    function limpiar() { words.forEach(function (w) { w.className = 'lec-w'; }); }
+    function limpiar() { words.forEach(function (w) { w.className = 'lec-w'; w.removeAttribute('data-m'); }); }
     function paso() {
       if (idx > 0) words[idx - 1].className = 'lec-w leida';
       if (idx >= words.length) { timer = null; return; }
@@ -768,7 +768,7 @@
     words.forEach(function (w, n) {
       w.addEventListener('click', function () {
         if (book.classList.contains('lec-oculto')) return;
-        parar(); limpiar(); idx = n; paso();
+        parar(); w.setAttribute('data-m', '1'); idx = n; paso();
       });
     });
     btn.addEventListener('click', function () {
