@@ -299,3 +299,17 @@
   from { box-shadow: 0 0 0 3px #c9b2ff, 0 0 8px 3px rgba(150, 110, 255, .55); }
   to   { box-shadow: 0 0 0 3px #c9b2ff, 0 0 16px 7px rgba(150, 110, 255, .9); }
 }
+/* lec-tarjetas */
+.lec-qs.lec-qcards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; background: none; border: 0; padding: 0; }
+.lec-qc { max-width: none; margin: 0; min-width: 0; box-sizing: border-box; }
+.lec-qc .msg-inner { height: 100%; box-sizing: border-box; min-width: 0; }
+.lec-qc .msg-win { aspect-ratio: auto; height: 170px; max-height: none; }
+.lec-qc .msg-img { display: none; width: auto; height: auto; max-width: 94%; max-height: 156px; }
+.lec-qc.ok .msg-img { display: block; animation: lecPop .6s cubic-bezier(.3, 1.4, .5, 1); }
+.lec-qc.ok .msg-q { display: none; }
+.lec-qctxt { margin: 0; text-align: center; font-family: var(--font-display); font-size: 1.05rem; color: var(--ink-soft); }
+.lec-qcin { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.lec-qcin .lec-in { flex: 1; min-width: 0; }
+.lec-qc.ok .lec-in { background: var(--ok-bg); border-color: var(--ok); }
+.lec-qc.no .lec-in { background: var(--bad-bg); border-color: var(--bad); }
+.lec-qc.ok .lec-mk { color: var(--ok); } .lec-qc.no .lec-mk { color: var(--bad); }

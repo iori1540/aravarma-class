@@ -152,6 +152,18 @@
     ['¿Qué decidió hacer un día?', ['explor'], 'Decidió explorar más allá del jardín.'],
     ['¿A quién encontró en el lago?', ['patito', 'pato'], 'A un patito que había perdido a su familia.'],
   ];
+  const PREG_IMG = ['gatita', 'casa', 'bosque', 'patito'];
+  function tarjetaPreg(i, q, inp, mark, onOk) {
+    const btn = h('button', { class: 'btn go sm lec-qgo', type: 'button', onclick: onOk }, 'Comprobar');
+    let slot;
+    const card = h('div', { class: 'msg-card lec-qc' },
+      h('div', { class: 'msg-inner' },
+        h('div', { class: 'msg-frame' }, h('div', { class: 'msg-win' }, h('span', { class: 'msg-q', 'aria-hidden': 'true' }, '?'), pic(PREG_IMG[i], '', 'msg-img'))),
+        h('p', { class: 'lec-qctxt' }, h('b', null, (i + 1) + '. '), q),
+        (slot = h('div', { class: 'lec-qcin' }))));
+    Promise.resolve().then(() => slot.append(inp, mark, btn));
+    return card;
+  }
   function actLeer() {
     let vals = PREG.map(() => ''), res = PREG.map(() => null);
     const filas = PREG.map(([q], i) => {
@@ -159,13 +171,21 @@
       inp.addEventListener('input', () => { vals[i] = inp.value; res[i] = null; paint(); });
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); comprobar(); } });
       const mark = h('span', { class: 'lec-mk', 'aria-hidden': 'true' });
-      return { inp, mark, row: h('div', { class: 'lec-q' }, h('b', { class: 'lec-qn' }, `${i + 1}.`), h('div', { class: 'lec-qb' }, h('span', { class: 'lec-qt' }, q), h('span', { class: 'lec-qi' }, inp, mark))) };
+      const card = tarjetaPreg(i, q, inp, mark, () => {
+        if (!vals[i].trim()) { say(fb, 'hint', 'Escribe tu respuesta y toca Comprobar.'); return; }
+        const t = norm(vals[i]); res[i] = PREG[i][1].some(k => t.includes(k)); paint();
+        puntos('lecA', res.filter(r => r === true).length);
+        if (res.every(r => r === true)) say(fb, 'ok', '\u00a1Excelente! Entendiste muy bien el cuento.');
+        else if (res[i]) say(fb, 'ok', '\u00a1Muy bien! Respuesta correcta.');
+        else say(fb, 'no', 'Int\u00e9ntalo otra vez, lee el cuento.');
+      });
+      return { inp, mark, card, row: h('div', { class: 'lec-q' }, h('b', { class: 'lec-qn' }, `${i + 1}.`), h('div', { class: 'lec-qb' }, h('span', { class: 'lec-qt' }, q), h('span', { class: 'lec-qi' }, inp, mark))) };
     });
     const fb = fbox();
     function paint() {
       filas.forEach((f, i) => {
         if (f.inp.value !== vals[i]) f.inp.value = vals[i];
-        f.row.classList.toggle('ok', res[i] === true); f.row.classList.toggle('no', res[i] === false);
+        f.row.classList.toggle('ok', res[i] === true); f.row.classList.toggle('no', res[i] === false); f.card.classList.toggle('ok', res[i] === true); f.card.classList.toggle('no', res[i] === false);
         f.mark.textContent = res[i] === true ? '✓' : res[i] === false ? '✕' : '';
       });
     }
@@ -194,7 +214,7 @@
               h('p', null, 'Luna lo acompañó de regreso y juntos encontraron su camino a casa. Desde ese día, se hicieron inseparables.')),
             h('div', { class: 'lec-bs', 'aria-hidden': 'true' })),
         ),
-        h('div', { class: 'lec-qs' }, h('h5', null, 'Preguntas'), ...filas.map(f => f.row))),
+        h('div', { class: 'lec-qs lec-qcards' }, ...filas.map(f => f.card))),
       fb, barra(api, h('button', { class: 'btn go', type: 'button', onclick: comprobar }, 'Comprobar')));
     paint();
     return caja;
