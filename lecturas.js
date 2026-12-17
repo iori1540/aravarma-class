@@ -716,13 +716,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', instalar); else instalar();
 })();
 
-/* lec-leer: titulo en boton, al tocarlo aparece el cuento y se sombrea al leer */
+/* lec-leer: titulo en boton, clic en palabras las sombrea (sin lectura automatica) */
 (function () {
-  if (window.__lecLeer) return;
-  window.__lecLeer = true;
+  if (window.__lecLeer2) return;
+  window.__lecLeer2 = true;
   function mejorar(st) {
     if (st.getAttribute('data-hl')) return;
     var book = st.querySelector('.lec-book');
+
     if (!book) return;
     st.setAttribute('data-hl', '1');
     var hh = book.querySelector('.lec-bh');
@@ -736,6 +737,10 @@
         var s = document.createElement('span');
         s.className = 'lec-w';
         s.textContent = w;
+        s.addEventListener('click', function () {
+          if (s.hasAttribute('data-m')) { s.removeAttribute('data-m'); } else { s.setAttribute('data-m', '1'); }
+        });
+
         p.appendChild(s);
         if (i < partes.length - 1) p.appendChild(document.createTextNode(' '));
         words.push(s);
@@ -751,36 +756,13 @@
     book.classList.add('lec-oculto');
     st.insertBefore(hint, book);
     st.insertBefore(btn, hint);
-    var timer = null, idx = 0;
-    function parar() { if (timer) clearTimeout(timer); timer = null; }
-    function limpiar() { words.forEach(function (w) { w.className = 'lec-w'; w.removeAttribute('data-m'); }); }
-    function paso() { return;
-      if (idx > 0) words[idx - 1].className = 'lec-w leida';
-      if (idx >= words.length) { timer = null; return; }
-      var w = words[idx];
-      w.className = 'lec-w ahora';
-      idx++;
-      var t = 330 + w.textContent.length * 38;
-      if (/[.,;:!?]$/.test(w.textContent)) t += 320;
-      timer = null;
-    }
-    /* lec-clicpal */
-    words.forEach(function (w, n) {
-      w.addEventListener('click', function () {
-        if (book.classList.contains('lec-oculto')) return;
-        if (w.hasAttribute('data-m')) { w.removeAttribute('data-m'); } else { w.setAttribute('data-m', '1'); }
-      });
-    });
     btn.addEventListener('click', function () {
+
       if (book.classList.contains('lec-oculto')) {
         book.classList.remove('lec-oculto');
-        
-        parar(); limpiar(); idx = 0;
-        paso();
       } else {
-        parar(); limpiar();
+        words.forEach(function (w) { w.removeAttribute('data-m'); });
         book.classList.add('lec-oculto');
-        
       }
     });
   }
