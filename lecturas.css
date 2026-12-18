@@ -423,3 +423,5 @@
 }
 /* lec-quitar-intro: se quita la tarjeta de objetivos (ya esta en el mapa) */
 #lec-2 > .card:has(ol.goals) { display: none; }
+/* lec-quitar-importancia */
+#lec-2 > .card:has(> ul.lec-ul) { display: none; }
