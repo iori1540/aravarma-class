@@ -463,3 +463,9 @@
 .rci-po { left: 30.8%; top: 88.2%; width: 8.2%; height: 3%; line-height: 3cqw; }
 .rci-n { left: 54.2%; top: 83.3%; width: 29.4%; height: 8.6%; }
 .rci { padding-top: .7cqw; }
+
+/* lec-receta-imagenes */
+.rc-ul { gap: 8px; }
+.rc-ul li { gap: 12px; min-height: 94px; }
+.rc-ul .rc-ph { position: relative; display: block; width: 90px; height: 90px; flex: none; overflow: hidden; border-radius: 12px; }
+.rc-ul .rc-ph img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); max-width: none; max-height: none; object-fit: contain; }
