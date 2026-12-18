@@ -524,6 +524,38 @@
   ];
   const TEXTO_RECETA = 'Ensalada de frutas. Ingredientes: una manzana, un plátano, cinco fresas, una naranja, un yogur natural. Utensilios: un cuchillo, una tabla de cortar, un recipiente, una cuchara. Preparación. ' + PASOS.join(' ');
 
+  /* lec-recetario-imagen */
+  function recetarioImg() {
+    const KEY = 'aravarma-recetario-img';
+    let datos = {};
+    try { datos = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { datos = {}; }
+    const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify(datos)); } catch (e) {} };
+    const campos = [];
+    const campo = (k, tag, cls, ph) => {
+      const el = h(tag, Object.assign({ class: 'rci ' + cls, 'aria-label': ph, spellcheck: 'false' }, tag === 'input' ? { type: 'text' } : {}));
+      el.value = datos[k] || '';
+      el.addEventListener('input', () => { datos[k] = el.value; guarda(); });
+      campos.push(el); return el;
+    };
+    const hoja = h('div', { class: 'rci-hoja' },
+      pic('recetario', 'Recetario para escribir', 'rci-img'),
+      campo('t', 'input', 'rci-t', 'Nombre de la receta'),
+      campo('u', 'textarea', 'rci-u', 'Utensilios'),
+      campo('i', 'textarea', 'rci-i', 'Ingredientes'),
+      campo('p', 'textarea', 'rci-p', 'Preparación'),
+      campo('ti', 'input', 'rci-ti', 'Tiempo'),
+      campo('po', 'input', 'rci-po', 'Porciones'),
+      campo('n', 'textarea', 'rci-n', 'Notas'));
+    const panel = h('div', { class: 'rci-panel', hidden: true }, hoja,
+      h('div', { class: 'row-actions' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { datos = {}; guarda(); campos.forEach(el => { el.value = ''; }); } }, 'Borrar todo')));
+    const btn = h('button', { class: 'rcw-btn', type: 'button', 'aria-expanded': 'false' }, h('span', { class: 'rcw-ic' }, '\u{1F4D6}'), h('b', null, 'Recetario'), h('span', { class: 'rcw-fl' }, '\u25BC'));
+    btn.addEventListener('click', () => {
+      const abre = panel.hidden; panel.hidden = !abre;
+      btn.setAttribute('aria-expanded', String(abre)); btn.classList.toggle('abierto', abre);
+    });
+    return h('div', { class: 'rcw' }, btn, panel);
+  }
+
   function recetaCard() {
     const ing = [['manzana', '1 manzana'], ['platano', '1 plátano'], ['fresa', '5 fresas'], ['naranja', '1 naranja'], ['yogur', '1 yogur natural']];
     const ute = [['cuchillo', 'Un cuchillo'], ['tabla', 'Una tabla de cortar'], ['recipiente', 'Un recipiente'], ['cuchara', 'Una cuchara']];
@@ -781,7 +813,7 @@
         h('ol', { class: 'lec-exps' }, ...exps.map((t, i) => h('li', null, h('button', { class: 'lec-exp', type: 'button', onclick: () => talk(t.replace('…', '')) }, h('span', { class: 'lec-num' }, String(i + 1)), t))))),
       card(h('h3', null, 'Utensilios de cocina'), h('p', { class: 'muted' }, 'Toca cada tarjeta para descubrir el utensilio.'), utensilios()),
       card(h('h3', null, 'Comprendemos una receta'),
-        h('div', { class: 'rc-fig' },
+        h('div', { class: 'rc-fig' }, recetarioImg(),
           h('figure', null, pic('recetario', 'Un recetario con espacios para el nombre, los utensilios, los ingredientes y la preparación', 'rc-recetario'), h('figcaption', null, 'Un recetario: título, utensilios, ingredientes, preparación, tiempo, porciones y notas.')),
           recetaCard())),
       h('h3', { class: 'act-h' }, 'Actividades'),

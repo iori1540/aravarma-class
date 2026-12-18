@@ -443,3 +443,23 @@
 .lec-ut-ph img { height: 100%; width: 100%; max-width: 100%; max-height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; }
 .lec-ut-ph { position: relative; flex: none; display: block; } .lec-ut-ph img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); max-width: none; max-height: none; padding: 0; object-fit: contain; }
 .lec-ut-n { z-index: 3; }
+
+/* lec-recetario-imagen */
+.rc-fig { display: block !important; }
+.rc-fig > figure { display: none !important; }
+.rcw { margin-bottom: 16px; }
+.rcw-panel { display: none !important; }
+.rci-panel[hidden] { display: none; }
+.rci-panel { margin-top: 12px; display: grid; gap: 10px; justify-items: center; animation: lecUtIn .3s ease; }
+.rci-hoja { position: relative; width: 100%; max-width: 620px; container-type: inline-size; border-radius: 16px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 0 0 2px #f0c3dd, 0 6px 14px rgba(166, 70, 140, .2); }
+.rci-img { display: block; width: 100%; height: auto; }
+.rci { position: absolute; box-sizing: border-box; margin: 0; padding: 0 1cqw; border: 0; outline: none; resize: none; overflow: hidden; background: transparent; font-family: inherit; font-weight: 700; color: #3b1a50; font-size: 2.5cqw; line-height: 2.95cqw; }
+.rci:focus { background: rgba(233, 222, 255, .55); box-shadow: 0 0 0 1px #a98be0; }
+.rci-t { left: 37.8%; top: 16.1%; width: 36.5%; height: 3.4%; line-height: 3.4cqw; font-size: 2.7cqw; }
+.rci-u { left: 16.6%; top: 30.5%; width: 29.8%; height: 9%; }
+.rci-i { left: 55%; top: 30.2%; width: 29.4%; height: 23%; line-height: 3.02cqw; }
+.rci-p { left: 17%; top: 60.6%; width: 66%; height: 20.6%; line-height: 3.0cqw; }
+.rci-ti { left: 26.8%; top: 83.3%; width: 11.8%; height: 3%; line-height: 3cqw; }
+.rci-po { left: 30.8%; top: 88.2%; width: 8.2%; height: 3%; line-height: 3cqw; }
+.rci-n { left: 54.2%; top: 83.3%; width: 29.4%; height: 8.6%; }
+.rci { padding-top: .7cqw; }
