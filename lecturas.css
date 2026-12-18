@@ -361,3 +361,14 @@
 .lm-list.lec-voc-g .lm-item .lm-card p { font-size: .8rem; }
 @media (max-width: 900px) { .lm-list.lec-voc-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .lm-list.lec-voc-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* lec-sopa-brillo */
+.soup.lec-soup .sc.sel { background: #e9deff; border-color: #b79cff; color: #3b1a78; }
+.soup.lec-soup .sc:is(.f0, .f1, .f2, .f3, .f4, .f5) {
+  background: #c9b2ff; border-color: #9b7cf0; color: #3b1a78; position: relative; z-index: 1;
+  box-shadow: 0 0 0 2px #c9b2ff, 0 0 12px 4px rgba(150, 110, 255, .75);
+  animation: lecBrilloSopa 1.3s ease-in-out infinite alternate;
+}
+@keyframes lecBrilloSopa {
+  from { box-shadow: 0 0 0 2px #c9b2ff, 0 0 7px 2px rgba(150, 110, 255, .55); }
+  to   { box-shadow: 0 0 0 2px #c9b2ff, 0 0 16px 6px rgba(150, 110, 255, .95); }
+}
