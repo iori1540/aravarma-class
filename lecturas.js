@@ -497,6 +497,23 @@
     ['cuchara', 'la cuchara'], ['cuchillo', 'el cuchillo'], ['tenedor', 'el tenedor'], ['tazon', 'el tazón'], ['plato', 'el plato'], ['olla', 'la olla'],
     ['sarten', 'la sartén'], ['tabla', 'la tabla de cortar'], ['vaso', 'el vaso'], ['taza', 'la taza'], ['licuadora', 'la licuadora'],
   ];
+  /* lec-utensilios-tarjetas */
+  function utensilios() {
+    let on = UTENSILIOS.map(() => false);
+    const tiles = UTENSILIOS.map(([img, nombre], i) => h('button', { class: 'lec-ut', type: 'button', 'aria-label': 'Descubrir utensilio ' + (i + 1), onclick: () => { on[i] = !on[i]; paint(); } },
+      h('span', { class: 'lec-ut-n' }, String(i + 1)),
+      h('span', { class: 'lec-ut-q' }, '?'),
+      h('span', { class: 'lec-ut-c' }, h('span', { class: 'lec-ut-ph' }, pic(img, nombre)), h('b', null, nombre))));
+    const grid = h('div', { class: 'lec-ut-grid' }, ...tiles);
+    const fb = fbox();
+    function paint() {
+      tiles.forEach((t, i) => t.classList.toggle('on', on[i]));
+      const n = on.filter(Boolean).length;
+      if (n === UTENSILIOS.length) say(fb, 'ok', '\u00a1Descubriste todos los utensilios!'); else fb.textContent = '';
+    }
+    const api = { snap: () => on.slice(), clear: () => { on = UTENSILIOS.map(() => false); paint(); }, restore: s => { on = s.slice(); paint(); }, restart() { this.clear(); } };
+    return h('div', { class: 'lec-ut-wrap' }, grid, fb, barra(api));
+  }
   const PASOS = [
     'Primero, lava todas las frutas.',
     'Después, pela el plátano y la naranja.',
@@ -762,7 +779,7 @@
       card(h('h3', null, 'Verbos de acción'), h('p', { class: 'muted' }, 'Toca una fila para escucharla.'), verbos),
       card(h('h3', null, 'Expresiones para dar instrucciones'),
         h('ol', { class: 'lec-exps' }, ...exps.map((t, i) => h('li', null, h('button', { class: 'lec-exp', type: 'button', onclick: () => talk(t.replace('…', '')) }, h('span', { class: 'lec-num' }, String(i + 1)), t))))),
-      card(h('h3', null, 'Utensilios de cocina'), h('p', { class: 'muted' }, 'Toca cada dibujo para escuchar su nombre.'), galeria(UTENSILIOS)),
+      card(h('h3', null, 'Utensilios de cocina'), h('p', { class: 'muted' }, 'Toca cada tarjeta para descubrir el utensilio.'), utensilios()),
       card(h('h3', null, 'Comprendemos una receta'),
         h('div', { class: 'rc-fig' },
           h('figure', null, pic('recetario', 'Un recetario con espacios para el nombre, los utensilios, los ingredientes y la preparación', 'rc-recetario'), h('figcaption', null, 'Un recetario: título, utensilios, ingredientes, preparación, tiempo, porciones y notas.')),
