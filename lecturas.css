@@ -410,3 +410,14 @@
   .mi-ramas::before { content: ''; position: absolute; top: -12px; left: 10%; right: 10%; height: 3px; background: #c9b2ff; }
   .mi-rama::before { content: ''; position: absolute; top: -12px; left: 50%; width: 3px; height: 12px; background: #c9b2ff; transform: translateX(-50%); }
 }
+/* lec-mapa-compacto: sin titulo y ramas largas en dos columnas, sin huecos */
+#lec-recMapa .act-head h4:empty { display: none; }
+@media (min-width: 1000px) {
+  .mi-ramas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 14px; }
+  .mi-ramas::before { left: 16.66%; right: 16.66%; }
+  .mi-rama:nth-child(-n+3) { grid-column: span 2; }
+  .mi-rama:nth-child(n+4) { grid-column: span 3; }
+  .mi-rama:nth-child(n+4)::before { display: none; }
+  .mi-rama:nth-child(n+4) .mi-in { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .mi-rama:nth-child(5) .mi-h:first-child { grid-column: 1 / -1; }
+}

@@ -719,7 +719,7 @@
       restore: s => { abierto = s.slice(); paint(); }, restart() { this.clear(); },
     };
     paint();
-    return actCard('recMapa', 'Mapa conceptual interactivo: el texto instructivo', 'Toca cada rama para desplegar la informaci\u00f3n esencial.', arbol, fin, barra(api));
+    return actCard('recMapa', '', 'Toca cada rama para desplegar la informaci\u00f3n esencial.', arbol, fin, barra(api));
   }
   function lectura2() {
     const root = h('section', { class: 'lec-sec', id: 'lec-2', hidden: true });
