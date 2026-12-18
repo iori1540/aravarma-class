@@ -372,3 +372,9 @@
   from { box-shadow: 0 0 0 2px #c9b2ff, 0 0 7px 2px rgba(150, 110, 255, .55); }
   to   { box-shadow: 0 0 0 2px #c9b2ff, 0 0 16px 6px rgba(150, 110, 255, .95); }
 }
+/* lec-silabas-texto: en el panel suben solo las letras, no el boton */
+.ord-panel.sil { gap: 4px 12px; }
+.ord-t.sil:not(.pool), .ord-t.sil.ok:not(.pool), .ord-t.sil.no:not(.pool) { background: transparent !important; box-shadow: none !important; border: 0; min-width: 0; min-height: 0; padding: 2px 3px; border-radius: 8px; font-size: 1.6rem; color: var(--ink); }
+.ord-t.sil:not(.pool):hover { transform: none; text-decoration: underline dotted; }
+.ord-t.sil.ok:not(.pool) { color: var(--ok); }
+.ord-t.sil.no:not(.pool) { color: var(--bad); }
