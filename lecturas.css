@@ -353,3 +353,11 @@
 .lm-list .lm-item .lm-card p { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.25; color: var(--ink-soft); }
 .lm-list .lm-item .lm-dot { position: absolute; z-index: 4; top: -12px; left: -8px; width: 36px; height: 36px; border-width: 3px; font-size: .95rem; grid-column: auto; grid-row: auto; }
 @media (max-width: 720px) { .lm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
+/* lec-vocabulario */
+.lm-list.lec-voc-g { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1000px; gap: 30px 16px; }
+.lm-list.lec-voc-g .lm-item .lm-card, .lm-list.lec-voc-g .lm-item.on .lm-card { min-height: 215px; padding: 22px 10px 14px; cursor: pointer; }
+.lm-list.lec-voc-g .lm-item .lm-card .lm-img { height: 105px; }
+.lm-list.lec-voc-g .lm-item .lm-card .lm-tt { font-size: 1.05rem; }
+.lm-list.lec-voc-g .lm-item .lm-card p { font-size: .8rem; }
+@media (max-width: 900px) { .lm-list.lec-voc-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lm-list.lec-voc-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

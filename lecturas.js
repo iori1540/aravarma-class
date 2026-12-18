@@ -7,7 +7,7 @@
   window.__lecturasListas = true;
 
   const IMG = 'images/lecturas/';
-  const SVGS = ['sarten', 'vaso', 'taza', 'licuadora', 'fresa'];
+  const SVGS = ['jardin', 'sarten', 'vaso', 'taza', 'licuadora', 'fresa'];
   const src = n => IMG + n + (SVGS.includes(n) ? '.svg' : '.webp');
   const pic = (n, alt = '', cls = '') => h('img', { src: src(n), alt, class: cls, loading: 'lazy', decoding: 'async', draggable: 'false' });
   const IR = typeof ICON_REDO !== 'undefined' ? ICON_REDO : '';
@@ -27,7 +27,7 @@
 
   /* ---------- progreso (sin voz de felicitación) ---------- */
   const NEW_PG = [
-    ['lecA', 'Luna: preguntas', 4], ['lecMapa', 'Mapa de Luna', 9], ['lecSopa', 'Sopa de Luna', 10], ['lecMsg', 'Mensaje', 4],
+    ['lecA', 'Luna: preguntas', 4], ['lecMapa', 'Mapa de Luna', 9], ['lecVoc', 'Vocabulario', 10], ['lecSopa', 'Sopa de Luna', 10], ['lecMsg', 'Mensaje', 4],
     ['recA', 'Receta A', 4], ['recB', 'Receta B', 4], ['recC', 'Receta C', 4], ['recD', 'Receta D', 5],
   ];
   try {
@@ -302,6 +302,43 @@
       return g;
     }
   }
+  const VOC10 = [
+    ['gatita', 'Luna, la gatita', 'La protagonista del cuento.'],
+    ['casa', 'Casa', 'El hogar peque\u00f1o donde viv\u00eda Luna.'],
+    ['bosque', 'Bosque', 'Sendero entre \u00e1rboles por donde camin\u00f3 Luna.'],
+    ['jardin', 'Jard\u00edn', 'Espacio con flores y cerca alrededor de la casa.'],
+    ['arboles', '\u00c1rboles', 'Plantas altas con tronco y ramas.'],
+    ['pajaros', 'P\u00e1jaros', 'Aves que cantaban alegremente en el bosque.'],
+    ['lago', 'Lago', 'Agua tranquila y brillante que descubri\u00f3 Luna.'],
+    ['patito', 'Patito', 'El nuevo amigo que Luna encontr\u00f3 en el lago.'],
+    ['patos', 'Familia', 'Los seres queridos con los que volvi\u00f3 el patito.'],
+    ['camino', 'Camino', 'El sendero de regreso que encontraron juntos a casa.'],
+  ];
+  function actVoc() {
+    let on = VOC10.map(() => false);
+    const fb = fbox();
+    const li = [], dots = [];
+    VOC10.forEach(([img, tit, txt], i) => {
+      const dot = h('button', { class: 'lm-dot', type: 'button', 'aria-label': 'Descubrir ' + tit, onclick: e => { e.stopPropagation(); alternar(i); } }, String(i + 1));
+      const cuerpo = h('div', { class: 'lm-card', onclick: () => alternar(i) }, pic(img, tit, 'lm-img'), h('b', { class: 'lm-tt' }, (i + 1) + '. ' + tit), h('p', null, txt));
+      li.push(h('li', { class: 'lm-item ' + (i % 2 ? 'r' : 'l') }, h('div', { class: 'lm-box' }, cuerpo), dot));
+      dots.push(dot);
+    });
+    const lista = h('ol', { class: 'lm-list lec-voc-g' }, ...li);
+    function alternar(i) { on[i] = !on[i]; paint(); }
+    function paint() {
+      li.forEach((el, i) => { el.classList.toggle('on', on[i]); dots[i].classList.toggle('done', on[i]); });
+      const n = on.filter(Boolean).length;
+      puntos('lecVoc', n);
+      if (n === VOC10.length) say(fb, 'ok', '\u00a1Conoces todas las palabras del cuento!'); else fb.textContent = '';
+    }
+    const api = {
+      snap: () => on.slice(), clear: () => { on = VOC10.map(() => false); paint(); },
+      restore: s => { on = s.slice(); paint(); }, restart() { this.clear(); },
+    };
+    paint();
+    return actCard('lecVoc', 'C. Vocabulario del cuento', 'Toca cada tarjeta para descubrir la imagen y su significado.', lista, fb, barra(api));
+  }
   function actSopa() {
     const ROWS = 12, COLS = 12;
     let G = armarSopa(ROWS, COLS), found = [], sel = [], anchor = null, drag = null;
@@ -365,8 +402,8 @@
       restart: () => { G = armarSopa(ROWS, COLS); found = []; sel = []; anchor = null; fb.textContent = ''; dibujar(); paint(); },
     };
     dibujar(); paint();
-    return actCard('lecSopa', 'Vocabulario del cuento y sopa de letras', 'Mira las palabras del cuento. Luego búscalas en la sopa: toca la primera letra y la última, o arrastra el dedo. Las letras se encienden.',
-      h('div', { class: 'lec-voc' }, galeria(VOC.map(([i, t]) => [i, t]), 'chicos')),
+    return actCard('lecSopa', 'D. Sopa de letras', 'Las palabras del cuento est\u00e1n escondidas. Búscalas en la sopa: toca la primera letra y la última, o arrastra el dedo. Las letras se encienden.',
+      
       h('h5', { class: 'lec-h5' }, 'Busca estas palabras'),
       h('div', { class: 'soup-wrap' }, words, soup, fb), barra(api));
   }
@@ -404,7 +441,7 @@
     const api = {
       snap: () => juegos[k].snap(), clear: () => juegos[k].clear(), restore: s => juegos[k].restore(s), restart: () => juegos[k].restart(),
     };
-    const caja = actCard('lecMsg', 'C. Un mensaje por descubrir', 'Toca las sílabas en orden: suben al panel. Si te equivocas, toca una sílaba del panel para quitarla.',
+    const caja = actCard('lecMsg', 'E. Un mensaje por descubrir', 'Toca las sílabas en orden: suben al panel. Si te equivocas, toca una sílaba del panel para quitarla.',
       h('div', { class: 'msg-card' }, h('div', { class: 'msg-inner' }, h('div', { class: 'msg-frame' }, ventana), frase, cuerpo,
         h('div', { class: 'row-actions' }, prev, puntitos, next))),
       barra(api, h('button', { class: 'btn go', type: 'button', onclick: () => juegos[k].comprobar() }, 'Comprobar')));
@@ -438,7 +475,7 @@
           ['Crítico', 'Valoración y postura propia', '¿Qué opino sobre el mensaje?'],
         ])),
       h('h3', { class: 'act-h' }, 'Actividades'),
-      actLeer(), actMapa(), actSopa(), actMensaje());
+      actLeer(), actMapa(), actVoc(), actSopa(), actMensaje());
     return root;
   }
 
