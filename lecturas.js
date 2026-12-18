@@ -28,7 +28,7 @@
   /* ---------- progreso (sin voz de felicitación) ---------- */
   const NEW_PG = [
     ['lecA', 'Luna: preguntas', 4], ['lecMapa', 'Mapa de Luna', 9], ['lecVoc', 'Vocabulario', 10], ['lecSopa', 'Sopa de Luna', 10], ['lecMsg', 'Mensaje', 4],
-    ['recA', 'Receta A', 4], ['recB', 'Receta B', 4], ['recC', 'Receta C', 4], ['recD', 'Receta D', 5],
+    ['recMapa', 'Mapa instructivo', 5], ['recA', 'Receta A', 4], ['recB', 'Receta B', 4], ['recC', 'Receta C', 4], ['recD', 'Receta D', 5],
   ];
   try {
     if (typeof PG !== 'undefined' && Array.isArray(PG)) NEW_PG.forEach(r => { if (!PG.some(p => p[0] === r[0])) PG.push(r); });
@@ -653,8 +653,77 @@
     return wrap;
   }
 
+  const MI = [
+    ['\u00bfQu\u00e9 es?', '#ff9fd0', [
+      ['Finalidad:', 'orientar al lector para realizar una actividad.'],
+      ['C\u00f3mo lo hace:', 'mediante indicaciones ordenadas y claras.'],
+    ]],
+    ['Ejemplo: la receta', '#c9b2ff', [
+      ['', 'Las recetas de cocina son un ejemplo de texto instructivo.'],
+
+      ['Se trabaja:', 'sus partes, el vocabulario de los alimentos, los utensilios y los verbos que expresan instrucciones.'],
+    ]],
+    ['Objetivo general', '#e58ad0', [
+      ['', 'Desarrollar la comprensi\u00f3n lectora y la producci\u00f3n escrita.'],
+      ['C\u00f3mo:', 'leyendo, interpretando y elaborando recetas sencillas.'],
+      ['Con:', 'vocabulario de alimentos, utensilios de cocina y estructuras propias de los textos instructivos.'],
+    ]],
+    ['Objetivos espec\u00edficos', '#9d83ec', [
+      ['1.', 'Reconocer las caracter\u00edsticas y la finalidad de un texto instructivo.'],
+      ['2.', 'Identificar las partes principales de una receta.'],
+      ['3.', 'Reconocer vocabulario de alimentos, ingredientes y utensilios de cocina.'],
+      ['4.', 'Comprender instrucciones sencillas para preparar alimentos.'],
+      ['5.', 'Identificar y utilizar verbos frecuentes en las instrucciones.'],
+      ['6.', 'Ordenar correctamente los pasos de una preparaci\u00f3n.'],
+      ['7.', 'Utilizar conectores temporales y de secuencia.'],
+      ['8.', 'Redactar una receta sencilla siguiendo una estructura organizada.'],
+
+    ]],
+    ['\u00bfPor qu\u00e9 son importantes las recetas?', '#ff8cc6', [
+      ['', 'Son un recurso did\u00e1ctico \u00fatil: presentan situaciones comunicativas reales y cercanas a la vida cotidiana.'],
+      ['Ampliar el vocabulario:', 'alimentos, ingredientes, cantidades, utensilios y acciones de la cocina.'],
+      ['Aprender verbos de uso cotidiano:', 'lavar, cortar, mezclar, agregar, colocar, cocinar, servir y retirar.'],
+      ['Comprender instrucciones:', 'interpretar indicaciones y reconocer el orden en que se realizan.'],
+      ['Practicar estructuras gramaticales:', 'el imperativo, los verbos en presente y las expresiones de cantidad.'],
+      ['Desarrollar la comprensi\u00f3n lectora:', 'identificar informaci\u00f3n espec\u00edfica y comprender textos funcionales.'],
+      ['Fortalecer la expresi\u00f3n escrita:', 'organizar ideas y redactar instrucciones claras.'],
+      ['Desarrollar la comunicaci\u00f3n oral:', 'explicar c\u00f3mo se prepara un alimento y compartir recetas.'],
+    ]],
+  ];
+  function mapaInstructivo() {
+    let abierto = MI.map(() => false);
+    const fin = h('p', { class: 'mi-fin', role: 'status', 'aria-live': 'polite' });
+    const ramas = [], nodos = [];
+
+    MI.forEach(([tit, col, hijos], i) => {
+      const nodo = h('button', { class: 'mi-nodo', type: 'button', 'aria-expanded': 'false', onclick: () => { abierto[i] = !abierto[i]; paint(); } },
+        h('span', { class: 'mi-n' }, String(i + 1)), h('span', { class: 'mi-t' }, tit));
+      const cuerpo = h('div', { class: 'mi-hijos' }, h('div', { class: 'mi-in' },
+        ...hijos.map(([a, b]) => h('div', { class: 'mi-h' }, a ? h('b', null, a + ' ') : null, b))));
+      ramas.push(h('div', { class: 'mi-rama', style: '--c:' + col }, nodo, cuerpo));
+      nodos.push(nodo);
+    });
+    const arbol = h('div', { class: 'mi' },
+      h('div', { class: 'mi-root' }, pic('recetario', '', 'mi-img'),
+        h('b', { class: 'mi-rt' }, 'Texto instructivo'), h('span', { class: 'mi-rs' }, 'Aprendemos a leer y escribir recetas')),
+      h('div', { class: 'mi-ramas' }, ...ramas));
+    function paint() {
+      ramas.forEach((el, i) => { el.classList.toggle('open', abierto[i]); nodos[i].setAttribute('aria-expanded', String(abierto[i])); });
+      const n = abierto.filter(Boolean).length;
+      puntos('recMapa', n);
+
+      fin.textContent = n === MI.length ? '\u00a1Completaste el mapa del texto instructivo!' : '';
+    }
+    const api = {
+      snap: () => abierto.slice(), clear: () => { abierto = MI.map(() => false); paint(); },
+      restore: s => { abierto = s.slice(); paint(); }, restart() { this.clear(); },
+    };
+    paint();
+    return actCard('recMapa', 'Mapa conceptual interactivo: el texto instructivo', 'Toca cada rama para desplegar la informaci\u00f3n esencial.', arbol, fin, barra(api));
+  }
   function lectura2() {
     const root = h('section', { class: 'lec-sec', id: 'lec-2', hidden: true });
+    root.append(mapaInstructivo());
     const tabla1 = tabla(['Parte', '¿Qué contiene?'], [
       ['Título', 'Nombre de la preparación.'], ['Ingredientes', 'Alimentos y productos necesarios.'], ['Cantidades', 'Medidas y proporciones.'],
       ['Utensilios', 'Objetos que se utilizan.'], ['Preparación', 'Pasos ordenados para elaborar la receta.'], ['Presentación', 'Forma de servir el alimento.'],
