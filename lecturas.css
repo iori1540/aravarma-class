@@ -378,3 +378,7 @@
 .ord-t.sil:not(.pool):hover { transform: none; text-decoration: underline dotted; }
 .ord-t.sil.ok:not(.pool) { color: var(--ok); }
 .ord-t.sil.no:not(.pool) { color: var(--bad); }
+/* lec-palabras-juntas */
+.ord-panel.sil { gap: 4px 0; }
+.ord-t.sil:not(.pool), .ord-t.sil.ok:not(.pool), .ord-t.sil.no:not(.pool) { padding: 2px 0; margin-right: .55em; }
+.ord-t.sil.junta:not(.pool) { margin-right: 0; }

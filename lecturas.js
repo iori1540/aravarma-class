@@ -92,6 +92,7 @@
         const cls = 'ord-t ' + cfg.modo + (marcas ? (marcas[k] ? ' ok' : ' no') : '') + (cfg._nuevo === id ? ' up' : '');
         const b = h('button', { class: cls, type: 'button', 'aria-label': `${cfg.items[id]}. Toca para quitar`, onclick: () => quitar(id) },
           cfg.modo === 'paso' ? [h('span', { class: 'ord-n' }, String(k + 1)), h('span', null, cfg.items[id])] : cfg.items[id]);
+        if (cfg.fin && cfg.fin[k] === false) b.classList.add('junta');
         panel.append(b);
       });
       pool.replaceChildren(...orden.filter(id => !puestos.includes(id)).map(id => h('button', {
@@ -410,15 +411,25 @@
 
   /* --- C. Un mensaje por descubrir --- */
   const MSG = [
-    ['amigos', ['El', 'via', 'je', 'de', 'lu', 'na'], 'El viaje de Luna'],
+    ['amigos', ['El', 'via', 'je', 'de', 'Lu', 'na'], 'El viaje de Luna'],
     ['gatita', ['Lu', 'na', 'es', 'una', 'ga', 'ti', 'ta', 'cu', 'rio', 'sa'], 'Luna es una gatita curiosa'],
     ['casa', ['vi', 've', 'en', 'una', 'ca', 'sa', 'pe', 'que', 'ña', 'al', 'bor', 'de', 'del', 'bos', 'que'], 'vive en una casa pequeña al borde del bosque'],
     ['lago', ['Es', 'cu', 'chó', 'el', 'can', 'to', 'de', 'los', 'pá', 'ja', 'ros', 'y', 'des', 'cu', 'brió', 'un', 'la', 'go', 'bri', 'llan', 'te'], 'Escuchó el canto de los pájaros y descubrió un lago brillante'],
   ];
+  function finPal(sil, txt) {
+    const fin = []; let i = 0;
+    String(txt).trim().split(/\s+/).forEach(w => {
+      let n = 0;
+      while (n < w.length && i < sil.length) { n += sil[i].length; fin[i] = false; i++; }
+      if (i > 0) fin[i - 1] = true;
+    });
+
+    return fin;
+  }
   function actMensaje() {
     let k = 0; const hecho = MSG.map(() => false);
     const juegos = MSG.map(([, sil], i) => ordenar({
-      items: sil, modo: 'sil', auto: true, panel: 'Panel del mensaje', vacio: 'Toca las sílabas para que suban aquí…', bien: '¡Mensaje descubierto!',
+      items: sil, fin: finPal(sil, MSG[i][2]), modo: 'sil', auto: true, panel: 'Panel del mensaje', vacio: 'Toca las sílabas para que suban aquí…', bien: '¡Mensaje descubierto!',
       alResolver: (ok, _b, reinicio) => { hecho[i] = ok; if (reinicio || ok) { puntos('lecMsg', hecho.filter(Boolean).length); } pintar(); },
     }));
     const ventana = h('div', { class: 'msg-win' });
