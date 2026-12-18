@@ -421,3 +421,5 @@
   .mi-rama:nth-child(n+4) .mi-in { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .mi-rama:nth-child(5) .mi-h:first-child { grid-column: 1 / -1; }
 }
+/* lec-quitar-intro: se quita la tarjeta de objetivos (ya esta en el mapa) */
+#lec-2 > .card:has(ol.goals) { display: none; }
